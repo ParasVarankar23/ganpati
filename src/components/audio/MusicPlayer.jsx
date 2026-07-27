@@ -14,41 +14,50 @@ export default function MusicPlayer({ play }) {
 
     if (!bell || !music) return;
 
-    bell.volume = 0.6;
-    music.volume = 0.4;
+    bell.volume = 0.1;
+    music.volume = 0.9;
 
-    // Play bell first
-    bell.play().catch(() => {});
-
-    // After bell ends, start Ganpati music
-    const handleBellEnd = () => {
-      music.play().catch(() => {});
+    const startPlayback = async () => {
+      try {
+        await bell.play();
+      } catch {
+        // Browsers block autoplay until the first user interaction.
+      }
     };
 
+    const handleBellEnd = () => {
+      window.setTimeout(() => {
+        music.play().catch(() => {});
+      }, 10);
+    };
+
+    const handleUserInteraction = async () => {
+      try {
+        await bell.play();
+      } catch {
+        // Ignore if playback is still blocked.
+      }
+      window.removeEventListener("pointerdown", handleUserInteraction);
+      window.removeEventListener("keydown", handleUserInteraction);
+    };
+
+    startPlayback();
     bell.addEventListener("ended", handleBellEnd);
+
+    window.addEventListener("pointerdown", handleUserInteraction, { once: true });
+    window.addEventListener("keydown", handleUserInteraction, { once: true });
 
     return () => {
       bell.removeEventListener("ended", handleBellEnd);
+      window.removeEventListener("pointerdown", handleUserInteraction);
+      window.removeEventListener("keydown", handleUserInteraction);
     };
   }, [play]);
 
   return (
     <>
-      {/* Temple Bell */}
-      <audio
-        ref={bellRef}
-        src="/audio/bell.mp3"
-        preload="auto"
-      />
-
-      {/* Background Music */}
-      <audio
-        ref={musicRef}
-        src="/audio/ganpati.mp3"
-        loop
-        autoPlay
-        preload="auto"
-      />
+      <audio ref={bellRef} src="/audio/bell.mp3" preload="auto" playsInline />
+      <audio ref={musicRef} src="/audio/ganpati.mp3" loop preload="auto" playsInline />
     </>
   );
 }

@@ -51,11 +51,11 @@ export default function Countdown() {
           animate={{ opacity: 1 }}
           className="text-5xl font-bold text-yellow-300"
         >
-          🙏 श्री गणेशोत्सव सुरू झाला आहे 🙏
+          🙏 गणपती बाप्पा मोरया 🙏
         </motion.h2>
 
         <p className="mt-6 text-yellow-100 text-xl">
-          गणपती बाप्पा मोरया!
+          श्री गणेशोत्सवाची शुभशक्यता सध्या पूर्ण झाली आहे.
         </p>
       </section>
     );

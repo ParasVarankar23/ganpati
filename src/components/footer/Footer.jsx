@@ -133,17 +133,13 @@ export default function Footer() {
         </motion.div>
 
         {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-yellow-500/20 pt-8 md:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-center gap-4 border-t border-yellow-500/20 pt-8 md:flex-row">
 
           <p className="text-yellow-100">
             © २०२६ वरणकर परिवार | श्री गणेशोत्सव
           </p>
 
-          <p className="flex items-center gap-2 text-yellow-200">
-            Made with
-            <FaHeart className="text-red-500 animate-pulse" />
-            by Paras Varankar
-          </p>
+          
 
         </div>
 
