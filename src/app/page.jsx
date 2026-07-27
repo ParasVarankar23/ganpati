@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import OpeningLoader from "@/components/loader/OpeningLoader";
 
@@ -8,6 +8,8 @@ import Hero from "@/components/hero/Hero";
 import Invitation from "@/components/invitation/Invitation";
 import Countdown from "@/components/countdown/Countdown";
 import Location from "@/components/location/Location";
+import Gallery from "@/components/gallery/Gallery";
+import Footer from "@/components/footer/Footer";
 
 import MusicPlayer from "@/components/audio/MusicPlayer";
 
@@ -19,6 +21,10 @@ import MouseGlow from "@/components/effects/MouseGlow";
 
 export default function Home() {
   const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, []);
 
   return (
     <>
@@ -45,6 +51,10 @@ export default function Home() {
             <Countdown />
 
             <Location />
+
+            <Gallery />
+
+            <Footer />
 
           </main>
         </>
